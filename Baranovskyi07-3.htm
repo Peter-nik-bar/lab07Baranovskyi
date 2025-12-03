@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета для реєстрації користувача</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+            padding: 20px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        h2 {
+            color: #ff6b6b;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0 #ffd93d;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: white;
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: 5px dashed #ff6b6b;
+            margin-top: 20px;
+        }
+        
+        form {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 45px;
+            border-radius: 30px;
+            max-width: 750px;
+            margin: 30px auto;
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.3);
+            border: 8px solid #4ecdc4;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        form:before {
+            content: "✨";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            animation: sparkle 2s infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        h3 {
+            color: #6c5ce7;
+            border-bottom: 4px dotted #6c5ce7;
+            padding-bottom: 15px;
+            margin-top: 45px;
+            font-size: 1.8em;
+            font-weight: 800;
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        h3:before {
+            content: "📍";
+            position: absolute;
+            left: 0;
+            top: -5px;
+            font-size: 1.5em;
+        }
+        
+        h3:first-of-type {
+            margin-top: 0;
+        }
+        
+        .form-group {
+            margin: 25px 0;
+            padding: 20px;
+            background: #ffeaa7;
+            border-radius: 20px;
+            border: 3px solid #fab1a0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #2d3436;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding-left: 10px;
+            border-left: 5px solid #e17055;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 18px;
+            border: 4px solid #81ecec;
+            border-radius: 15px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background: #fff;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6c5ce7;
+            outline: none;
+            box-shadow: 0 0 0 5px rgba(108, 92, 231, 0.2);
+            transform: scale(1.02);
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.4);
+            accent-color: #6c5ce7;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            margin: 15px 0;
+            padding: 20px;
+            background: #dfe6e9;
+            border-radius: 15px;
+            border: 3px solid #b2bec3;
+        }
+        
+        .radio-group label,
+        .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            font-weight: normal;
+            margin-right: 35px;
+            margin-bottom: 15px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .radio-group label:hover,
+        .checkbox-group label:hover {
+            background: #74b9ff;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .button-group {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 5px double #fd79a8;
+        }
+        
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 22px 50px;
+            margin: 0 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        input[type="submit"] {
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.4);
+        }
+        
+        input[type="submit"]:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.6);
+        }
+        
+        input[type="reset"] {
+            background: linear-gradient(45deg, #e17055, #fab1a0);
+            color: white;
+            box-shadow: 0 10px 20px rgba(225, 112, 85, 0.4);
+        }
+        
+        input[type="reset"]:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(225, 112, 85, 0.6);
+        }
+        
+        .required {
+            color: #d63031;
+            font-size: 1.3em;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c5ce7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 24px;
+            padding-right: 60px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Анкета для реєстрації</h2>
+    
+    <form action="form_handler.htm" method="post" target="_blank">
+        
+        <h3>Особисті дані</h3>
+        
+        <div class="form-group">
+            <label for="lastname">Прізвище: <span class="required">*</span></label>
+            <input type="text" id="lastname" name="lastname" required maxlength="50" placeholder="Введіть ваше прізвище">
+        </div>
+        
+        <div class="form-group">
+            <label for="firstname">Ім'я: <span class="required">*</span></label>
+            <input type="text" id="firstname" name="firstname" required maxlength="50" placeholder="Введіть ваше ім'я">
+        </div>
+        
+        <div class="form-group">
+            <label for="middlename">По батькові:</label>
+            <input type="text" id="middlename" name="middlename" maxlength="50" placeholder="За бажанням">
+        </div>
+        
+        <div class="form-group">
+            <label>Стать: <span class="required">*</span></label>
+            <div class="radio-group">
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Чоловіча</label>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Жіноча</label>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="birthdate">Дата народження: <span class="required">*</span></label>
+            <input type="date" id="birthdate" name="birthdate" required>
+        </div>
+        
+        <h3>Контактна інформація</h3>
+        
+        <div class="form-group">
+            <label for="email">Email: <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="example@mail.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Телефон: <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" required placeholder="+380XXXXXXXXX">
+        </div>
+        
+        <div class="form-group">
+            <label for="address">Адреса проживання:</label>
+            <textarea id="address" name="address" rows="3" placeholder="Введіть вашу адресу"></textarea>
+        </div>
+        
+        <h3>Освіта та професійна діяльність</h3>
+        
+        <div class="form-group">
+            <label for="education">Рівень освіти:</label>
+            <select id="education" name="education">
+                <option value="">Оберіть рівень освіти</option>
+                <option value="secondary">Середня</option>
+                <option value="vocational">Професійно-технічна</option>
+                <option value="bachelor">Бакалавр</option>
+                <option value="specialist">Спеціаліст</option>
+                <option value="master">Магістр</option>
+                <option value="phd">Доктор філософії (PhD)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="university">Навчальний заклад:</label>
+            <input type="text" id="university" name="university" maxlength="100" placeholder="Назва університету">
+        </div>
+        
+        <div class="form-group">
+            <label for="speciality">Спеціальність:</label>
+            <input type="text" id="speciality" name="speciality" maxlength="100" placeholder="Ваша спеціальність">
+        </div>
+        
+        <div class="form-group">
+            <label for="course">Курс навчання (для студентів):</label>
+            <input type="number" id="course" name="course" min="1" max="6" placeholder="1-6">
+        </div>
+        
+        <h3>Інтереси та навички</h3>
+        
+        <div class="form-group">
+            <label>Знання мов програмування:</label>
+            <div class="checkbox-group">
+                <input type="checkbox" id="lang1" name="languages" value="python">
+                <label for="lang1">Python 🐍</label>
+                <input type="checkbox" id="lang2" name="languages" value="javascript">
+                <label for="lang2">JavaScript ⚡</label>
+                <input type="checkbox" id="lang3" name="languages" value="java">
+                <label for="lang3">Java ☕</label>
+                <input type="checkbox" id="lang4" name="languages" value="cpp">
+                <label for="lang4">C++ 🚀</label>
+                <input type="checkbox" id="lang5" name="languages" value="csharp">
+                <label for="lang5">C# 🎯</label>
+                <input type="checkbox" id="lang6" name="languages" value="php">
+                <label for="lang6">PHP 🐘</label>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="interests">Ваші інтереси та хобі:</label>
+            <textarea id="interests" name="interests" rows="4" placeholder="Розкажіть про ваші інтереси..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Готовність до роботи:</label>
+            <div class="radio-group">
+                <input type="radio" id="fulltime" name="worktype" value="fulltime">
+                <label for="fulltime">Повна зайнятість 💼</label>
+                <input type="radio" id="parttime" name="worktype" value="parttime">
+                <label for="parttime">Часткова зайнятість ⏰</label>
+                <input type="radio" id="freelance" name="worktype" value="freelance">
+                <label for="freelance">Фріланс 🏠</label>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="aboutme">Додаткова інформація про себе:</label>
+            <textarea id="aboutme" name="aboutme" rows="5" placeholder="Розкажіть більше про себе..."></textarea>
+        </div>
+        
+        <div class="button-group">
+            <input type="submit" value="Відправити анкету 🚀">
+            <input type="reset" value="Очистити форму 🗑️">
+        </div>
+        
+    </form>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма для замовлення товару</title>
+    <style>
+        body {
+            font-family: 'Montserrat', 'Arial Narrow', sans-serif;
+            padding: 0;
+            margin: 0;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        h2 {
+            text-align: center;
+            font-weight: 800;
+            font-size: 2.5em;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(90deg, #1a1a1a, #2d2d2d);
+            border-bottom: 4px solid #ff4757;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+        
+        h2:after {
+            content: "🛒";
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            animation: cartMove 3s infinite;
+        }
+        
+        @keyframes cartMove {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(10px); }
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        form {
+            background: linear-gradient(145deg, #1a1a1a, #252525);
+            padding: 50px;
+            border-radius: 2px;
+            box-shadow: 0 0 40px rgba(255, 71, 87, 0.2),
+                        inset 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            position: relative;
+        }
+        
+        form:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4757, #ff6b81, #ff4757);
+        }
+        
+        h3 {
+            color: #ff6b81;
+            border-bottom: 2px solid #ff4757;
+            padding-bottom: 15px;
+            margin-top: 45px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 1.4em;
+            letter-spacing: 1px;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        h3:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #ff4757;
+            font-size: 1.2em;
+        }
+        
+        h3:first-of-type {
+            margin-top: 0;
+        }
+        
+        .form-group {
+            margin: 25px 0;
+            padding: 25px;
+            background: rgba(40, 40, 40, 0.7);
+            border-radius: 3px;
+            border-left: 4px solid #3742fa;
+            position: relative;
+        }
+        
+        .form-group:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #3742fa, transparent);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #70a1ff;
+            font-weight: 600;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #2f3542;
+            border-radius: 3px;
+            box-sizing: border-box;
+            font-size: 15px;
+            background: #1a1a1a;
+            color: #f1f2f6;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3742fa;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(55, 66, 250, 0.3);
+            background: #222222;
+        }
+        
+        select[multiple] {
+            height: 180px;
+            background: #1a1a1a url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2370a1ff'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e") no-repeat right 15px center;
+            background-size: 20px;
+            padding-right: 50px;
+        }
+        
+        optgroup {
+            font-weight: bold;
+            color: #ffa502;
+            padding: 10px 0;
+        }
+        
+        option {
+            padding: 10px;
+            border-bottom: 1px solid #2f3542;
+            background: #252525;
+            color: #f1f2f6;
+        }
+        
+        option:hover {
+            background: #3742fa;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            margin: 20px 0;
+            padding: 25px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 3px;
+            border: 1px solid #2f3542;
+        }
+        
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            margin: 15px 0;
+            padding: 15px;
+            background: #2d2d2d;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: none;
+            letter-spacing: normal;
+            color: #dfe4ea;
+            border: 1px solid transparent;
+        }
+        
+        .radio-group label:hover,
+        .checkbox-group label:hover {
+            background: #3742fa;
+            border-color: #70a1ff;
+            transform: translateX(5px);
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 20px;
+            transform: scale(1.3);
+            accent-color: #ff4757;
+        }
+        
+        .button-group {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid #2f3542;
+            position: relative;
+        }
+        
+        .button-group:before {
+            content: "⚡";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5em;
+            color: #ffa502;
+            animation: flash 2s infinite;
+        }
+        
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 20px 60px;
+            margin: 0 15px;
+            border: none;
+            border-radius: 3px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        input[type="submit"] {
+            background: linear-gradient(90deg, #ff4757, #ff6b81);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+        
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #ff3838, #ff5252);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.6);
+        }
+        
+        input[type="submit"]:active {
+            transform: translateY(0);
+        }
+        
+        input[type="reset"] {
+            background: linear-gradient(90deg, #2f3542, #57606f);
+            color: white;
+            box-shadow: 0 5px 15px rgba(47, 53, 66, 0.4);
+        }
+        
+        input[type="reset"]:hover {
+            background: linear-gradient(90deg, #3742fa, #5352ed);
+            transform: translateY(-3px);
+        }
+        
+        .required {
+            color: #ff4757;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        .info-text {
+            color: #747d8c;
+            font-size: 0.9em;
+            margin-top: 10px;
+            font-style: italic;
+            font-family: 'Courier New', monospace;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            form {
+                padding: 30px 20px;
+            }
+            
+            input[type="submit"],
+            input[type="reset"] {
+                padding: 18px 30px;
+                margin: 10px 5px;
+                width: 100%;
+            }
+            
+            .button-group {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+                padding: 30px 15px;
+            }
+            
+            h2:after {
+                position: static;
+                display: block;
+                margin-top: 15px;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Форма для замовлення товару</h2>
+    
+    <div class="container">
+        <form action="form_handler.htm" method="post" target="_blank">
+            
+            <h3>Платіжна інформація</h3>
+            
+            <div class="form-group">
+                <label for="bankaccount">Номер банківського рахунку: <span class="required">*</span></label>
+                <input type="text" 
+                       id="bankaccount" 
+                       name="bankaccount" 
+                       required 
+                       placeholder="UA123456789012345678901234567"
+                       maxlength="29"
+                       pattern="[A-Z]{2}[0-9]+"
+                       title="Введіть номер рахунку у форматі IBAN">
+                <p class="info-text">Формат IBAN: UA + 27 цифр</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="userid">Особистий номер користувача: <span class="required">*</span></label>
+                <input type="text" 
+                       id="userid" 
+                       name="userid" 
+                       required 
+                       placeholder="Введіть ваш особистий номер"
+                       maxlength="20">
+            </div>
+            
+            <h3>Вибір товарів</h3>
+            
+            <div class="form-group">
+                <label for="products">Оберіть товари (можна вибрати кілька): <span class="required">*</span></label>
+                <select id="products" name="products" multiple required size="10">
+                    <optgroup label="Електроніка">
+                        <option value="laptop">Ноутбук HP Pavilion - 25,000 грн</option>
+                        <option value="smartphone">Смартфон Samsung Galaxy - 15,000 грн</option>
+                        <option value="tablet">Планшет iPad Air - 20,000 грн</option>
+                        <option value="headphones">Навушники Sony WH-1000XM4 - 8,000 грн</option>
+                        <option value="smartwatch">Розумний годинник Apple Watch - 12,000 грн</option>
+                    </optgroup>
+                    <optgroup label="Комп'ютерні комплектуючі">
+                        <option value="gpu">Відеокарта NVIDIA RTX 4070 - 30,000 грн</option>
+                        <option value="cpu">Процесор Intel Core i7 - 15,000 грн</option>
+                        <option value="ram">Оперативна пам'ять 32GB - 5,000 грн</option>
+                        <option value="ssd">SSD накопичувач 1TB - 3,500 грн</option>
+                        <option value="monitor">Монітор 27" 4K - 12,000 грн</option>
+                    </optgroup>
+                    <optgroup label="Периферія">
+                        <option value="keyboard">Механічна клавіатура - 3,000 грн</option>
+                        <option value="mouse">Ігрова миша - 2,000 грн</option>
+                        <option value="webcam">Web-камера 4K - 4,000 грн</option>
+                        <option value="microphone">Студійний мікрофон - 5,500 грн</option>
+                    </optgroup>
+                    <optgroup label="Програмне забезпечення">
+                        <option value="windows">Windows 11 Pro - 5,000 грн</option>
+                        <option value="office">Microsoft Office 365 - 2,500 грн</option>
+                        <option value="adobe">Adobe Creative Cloud - 1,500 грн/міс</option>
+                    </optgroup>
+                </select>
+                <p class="info-text">Утримуйте Ctrl (Cmd на Mac) для вибору кількох товарів</p>
+            </div>
+            
+            <h3>Спосіб оплати</h3>
+            
+            <div class="form-group">
+                <label>Оберіть вид оплати: <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" id="cash" name="payment" value="cash" required>
+                        Готівковий розрахунок
+                    </label>
+                    <label>
+                        <input type="radio" id="cashless" name="payment" value="cashless">
+                        Безготівковий розрахунок (банківський переказ)
+                    </label>
+                </div>
+            </div>
+            
+            <h3>Додаткова інформація</h3>
+            
+            <div class="form-group">
+                <label>Яку додаткову інформацію ви бажаєте отримати:</label>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="balance" name="info" value="balance">
+                        Дані про залишки на рахунку
+                    </label>
+                    <label>
+                        <input type="checkbox" id="payments" name="info" value="payments">
+                        Список останніх виплат по рахунку
+                    </label>
+                    <label>
+                        <input type="checkbox" id="bonuses" name="info" value="bonuses">
+                        Інформація про бонуси та знижки
+                    </label>
+                    <label>
+                        <input type="checkbox" id="delivery" name="info" value="delivery">
+                        Статус доставки попередніх замовлень
+                    </label>
+                </div>
+            </div>
+            
+            <h3>Коментарі</h3>
+            
+            <div class="form-group">
+                <label for="comments">Ваші коментарі до замовлення:</label>
+                <textarea id="comments" 
+                          name="comments" 
+                          rows="6" 
+                          placeholder="Введіть будь-які додаткові побажання щодо замовлення, спеціальні інструкції для доставки тощо..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="deliveryaddress">Адреса доставки:</label>
+                <textarea id="deliveryaddress" 
+                          name="deliveryaddress" 
+                          rows="3" 
+                          placeholder="Вкажіть адресу доставки товару"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="deliverydate">Бажана дата доставки:</label>
+                <input type="date" id="deliverydate" name="deliverydate">
+            </div>
+            
+            <div class="button-group">
+                <input type="submit" value="Оформити замовлення">
+                <input type="reset" value="Очистити форму">
+            </div>
+            
+        </form>
+    </div>
+</body>
+</html>
